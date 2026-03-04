@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Riemann-V | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #00f2ff; --bg: #05070a; }
+        body { background: var(--bg); color: white; font-family: 'Inter'; margin: 0; text-align: center; overflow-x: hidden; }
+        nav { background: #0d1117; padding: 1rem 5%; display: flex; justify-content: space-between; border-bottom: 1px solid #333; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; opacity: 0.6; }
+        .hero { padding: 150px 10%; background: radial-gradient(circle, #111 0%, #05070a 100%); }
+        h1 { font-family: 'Orbitron'; font-size: 3.5rem; color: var(--neon); text-shadow: 0 0 20px rgba(0,242,255,0.5); }
+        .game-area { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; display: inline-block; border: 1px solid var(--neon); margin-top: 50px; }
+        .btn { background: var(--neon); color: black; padding: 15px 30px; border-radius: 8px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-family:'Orbitron'; color:var(--neon)">RIEMANN-V</div>
+        <div>
+            <a href="index.html" style="opacity:1; color:var(--neon)">HOME</a>
+            <a href="lecture.html">LECTURE</a>
+            <a href="visualizer.html">SIMULATOR</a>
+            <a href="archives.html">ARCHIVES</a>
+            <a href="audit.html">VERIFY</a>
+        </div>
+    </nav>
+    <div class="hero">
+        <h1>Explore the Topic of Riemann Sums</h1>
+        <p>Step into the world of infinite accumulation and geometric precision.</p>
+        
+        <div class="game-area">
+            <h3>Quick-Sum Challenge</h3>
+            <p id="gameText">What is 4 + 5 + 6?</p>
+            <input type="number" id="gameInput" style="padding:10px; border-radius:5px; border:none;">
+            <button onclick="checkQuickSum()" style="padding:10px; cursor:pointer;">SUBMIT</button>
+            <p id="gameFeedback"></p>
+        </div>
+        <br>
+        <a href="lecture.html" class="btn">BEGIN LECTURE</a>
+    </div>
+    <script>
+        function checkQuickSum() {
+            const val = document.getElementById('gameInput').value;
+            if(val == 15) { document.getElementById('gameFeedback').innerText = "Correct! You're ready for Calculus."; }
+            else { document.getElementById('gameFeedback').innerText = "Try again!"; }
+        }
+    </script>
+</body>
+</html>
