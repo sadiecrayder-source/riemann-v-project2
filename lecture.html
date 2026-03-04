@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Riemann-V | Lecture</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { background: #05070a; color: #e6edf3; font-family: 'Inter', sans-serif; margin: 0; }
+        nav { background: #0d1117; padding: 1rem 5%; display: flex; justify-content: space-between; border-bottom: 1px solid #333; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; opacity: 0.6; }
+        .content { padding: 60px 15%; }
+        .trivia-box { background: rgba(112,0,255,0.1); border: 2px solid #7000ff; padding: 30px; border-radius: 20px; margin-top: 50px; text-align: center; }
+        button { background: #7000ff; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-family:'Orbitron'; color:#00f2ff">RIEMANN-V</div>
+        <div>
+            <a href="index.html">HOME</a>
+            <a href="lecture.html" style="opacity:1; color:#00f2ff">LECTURE</a>
+            <a href="visualizer.html">SIMULATOR</a>
+            <a href="archives.html">ARCHIVES</a>
+            <a href="audit.html">VERIFY</a>
+        </div>
+    </nav>
+    <div class="content">
+        <h1>Advanced AP Lecture</h1>
+        <p>Integration is the process of summing infinitely many rectangles to find the area under a curve \( f(x) \).</p>
+        <ul>
+            <li>\(\Delta x = (b-a)/n\)</li>
+            <li>Left Sum: Uses \(x_{i-1}\)</li>
+            <li>Right Sum: Uses \(x_i\)</li>
+        </ul>
+
+        <div class="trivia-box">
+            <h2>Interactive Trivia</h2>
+            <p id="question">Loading first question...</p>
+            <div id="options"></div>
+            <p id="feedback" style="margin-top:15px; font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <script>
+        const trivia = [
+            { q: "If f(x) is increasing, which sum is an underestimate?", a: "Left Sum" },
+            { q: "What is the limit of a Riemann Sum as n goes to infinity?", a: "Definite Integral" },
+            { q: "Which sum uses the midpoint of the interval?", a: "Midpoint Sum" }
+        ];
+        let current = 0;
+
+        function loadQ() {
+            document.getElementById('question').innerText = trivia[current].q;
+            document.getElementById('feedback').innerText = "";
+            document.getElementById('options').innerHTML = `<button onclick="checkAns()">Check Answer</button>`;
+        }
+
+        function checkAns() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            document.getElementById('feedback').innerText = "Correct! The answer is: " + trivia[current].a;
+            current = (current + 1) % trivia.length;
+            setTimeout(loadQ, 3000);
+        }
+        loadQ();
+    </script>
+</body>
+</html>
